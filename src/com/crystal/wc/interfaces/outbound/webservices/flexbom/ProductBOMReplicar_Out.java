@@ -1,0 +1,12 @@
+/**
+ * ProductBOMReplicar_Out.java
+ *
+ * This file was auto-generated from WSDL
+ * by the Apache Axis 1.4 Apr 22, 2006 (06:55:48 PDT) WSDL2Java emitter.
+ */
+
+package com.crystal.wc.interfaces.outbound.webservices.flexbom;
+
+public interface ProductBOMReplicar_Out extends java.rmi.Remote {
+    public void productBOMReplicar_Async(com.crystal.wc.interfaces.outbound.webservices.flexbom.ProductBOM productBOMReplicar) throws java.rmi.RemoteException;
+}

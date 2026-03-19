@@ -1,0 +1,161 @@
+<!-- Use this file to deploy some handlers/chains and services      -->
+<!-- Two ways to do this:                                           -->
+<!--   java org.apache.axis.client.AdminClient deploy.wsdd          -->
+<!--      after the axis server is running                          -->
+<!-- or                                                             -->
+<!--   java org.apache.axis.utils.Admin client|server deploy.wsdd   -->
+<!--      from the same directory that the Axis engine runs         -->
+
+<deployment
+    xmlns="http://xml.apache.org/axis/wsdd/"
+    xmlns:java="http://xml.apache.org/axis/wsdd/providers/java">
+
+  <!-- Services from out_PLMProductBOMService WSDL service -->
+
+  <service name="HTTPS_Port" provider="java:RPC" style="document" use="literal">
+      <parameter name="wsdlTargetNamespace" value="urn:hilanet:mm:materiales:a_pdm"/>
+      <parameter name="wsdlServiceElement" value="out_PLMProductBOMService"/>
+      <parameter name="schemaUnqualified" value="urn:hilanet:mm:materiales:a_pdm"/>
+      <parameter name="wsdlServicePort" value="HTTPS_Port"/>
+      <parameter name="className" value="com.crystal.wc.interfaces.outbound.webservices.product.Out_PLMProductBOMBindingSkeleton"/>
+      <parameter name="wsdlPortType" value="out_PLMProductBOM"/>
+      <parameter name="typeMappingVersion" value="1.2"/>
+      <parameter name="allowedMethods" value="*"/>
+
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:>PLMBOM>Product"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMBOMProduct"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:>PLMProduct>row"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMProductRow"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:PLMProductBOM"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMProductBOM"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <arrayMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:PLMBOM"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMBOMProduct[]"
+        innerType="cmp-ns:>PLMBOM>Product" xmlns:cmp-ns="urn:hilanet:mm:materiales:a_pdm"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:>>PLMBOM>Product>Bom"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMBOMProductBom"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:>>>PLMBOM>Product>Bom>Components"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMBOMProductBomComponents"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:>>PLMProduct>row>Colors"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMProductRowColors"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <arrayMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:PLMProduct"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMProductRow[]"
+        innerType="cmp-ns:>PLMProduct>row" xmlns:cmp-ns="urn:hilanet:mm:materiales:a_pdm"
+        encodingStyle=""
+      />
+  </service>
+  <service name="HTTP_Port" provider="java:RPC" style="document" use="literal">
+      <parameter name="wsdlTargetNamespace" value="urn:hilanet:mm:materiales:a_pdm"/>
+      <parameter name="wsdlServiceElement" value="out_PLMProductBOMService"/>
+      <parameter name="schemaUnqualified" value="urn:hilanet:mm:materiales:a_pdm"/>
+      <parameter name="wsdlServicePort" value="HTTP_Port"/>
+      <parameter name="className" value="com.crystal.wc.interfaces.outbound.webservices.product.Out_PLMProductBOMBindingSkeleton"/>
+      <parameter name="wsdlPortType" value="out_PLMProductBOM"/>
+      <parameter name="typeMappingVersion" value="1.2"/>
+      <parameter name="allowedMethods" value="*"/>
+
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:>PLMBOM>Product"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMBOMProduct"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:>PLMProduct>row"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMProductRow"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:PLMProductBOM"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMProductBOM"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <arrayMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:PLMBOM"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMBOMProduct[]"
+        innerType="cmp-ns:>PLMBOM>Product" xmlns:cmp-ns="urn:hilanet:mm:materiales:a_pdm"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:>>PLMBOM>Product>Bom"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMBOMProductBom"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:>>>PLMBOM>Product>Bom>Components"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMBOMProductBomComponents"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <typeMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:>>PLMProduct>row>Colors"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMProductRowColors"
+        serializer="org.apache.axis.encoding.ser.BeanSerializerFactory"
+        deserializer="org.apache.axis.encoding.ser.BeanDeserializerFactory"
+        encodingStyle=""
+      />
+      <arrayMapping
+        xmlns:ns="urn:hilanet:mm:materiales:a_pdm"
+        qname="ns:PLMProduct"
+        type="java:com.crystal.wc.interfaces.outbound.webservices.product.PLMProductRow[]"
+        innerType="cmp-ns:>PLMProduct>row" xmlns:cmp-ns="urn:hilanet:mm:materiales:a_pdm"
+        encodingStyle=""
+      />
+  </service>
+</deployment>
